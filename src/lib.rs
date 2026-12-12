@@ -45,6 +45,21 @@ impl App {
         }
     }
 
+    pub fn input(&mut self, button: &Button) {
+        if let Button::Keyboard(key) = *button {
+            match key {
+                // For simplicity's sake we directly
+                // modify the player struct here.
+                Key::Up => self.player.y -= UNIT_MOVE,
+                Key::Down => self.player.y += UNIT_MOVE,
+                Key::Left => self.player.x -= UNIT_MOVE,
+                Key::Right => self.player.x += UNIT_MOVE,
+                Key::Space => (), // Fire bullets!
+                _ => (),          // Ignore all other
+            }
+        }
+    }
+
     // Handle rendering any objects on screen.
     pub fn render(&mut self, args: &RenderArgs) {
         // Get the location of the "player" we want to render.
